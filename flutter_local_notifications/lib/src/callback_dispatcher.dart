@@ -41,14 +41,18 @@ void callbackDispatcher() {
           } else {
             id = -1;
           }
+          final bool dismissed =
+              event['notificationResponseType'] ==
+              NotificationResponseType.notificationDismissed.index;
           callback?.call(
             NotificationResponse(
               id: id,
-              actionId: event['actionId'],
-              input: event['input'],
+              actionId: dismissed ? null : event['actionId'],
+              input: dismissed ? null : event['input'],
               payload: event['payload'],
-              notificationResponseType:
-                  NotificationResponseType.selectedNotificationAction,
+              notificationResponseType: dismissed
+                  ? NotificationResponseType.notificationDismissed
+                  : NotificationResponseType.selectedNotificationAction,
             ),
           );
         });

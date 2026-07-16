@@ -706,6 +706,21 @@ Future<void> _showNotificationWithActions() async {
 
 Each notification will have a internal ID & an public action title.
 
+### [Android only] Receiving notification dismiss events
+
+On Android, apps can opt in to being notified when the user dismisses a notification, e.g. by swiping it away. This is not supported on other platforms as they don't provide a way for apps to detect when a notification was dismissed. To opt in, set the `receiveDismissEvents` property on `AndroidNotificationDetails` to true
+
+``` dart
+const AndroidNotificationDetails androidNotificationDetails =
+    AndroidNotificationDetails(
+  '...',
+  '...',
+  receiveDismissEvents: true,
+);
+```
+
+When such a notification is dismissed, the `onDidReceiveBackgroundNotificationResponse` callback is invoked on a background isolate (in the same way as notification actions that don't show the app/user interface) with a `NotificationResponse` that has its `notificationResponseType` set to `NotificationResponseType.notificationDismissed`. The notification's `id` and `payload` will be populated whilst `actionId` and `input` will be null. As this property defaults to false, existing applications won't receive dismiss events unless they opt in.
+
 ### Example app
 
 The [`example`](https://github.com/MaikuB/flutter_local_notifications/tree/master/flutter_local_notifications/example) directory has a sample application that demonstrates the features of this plugin.

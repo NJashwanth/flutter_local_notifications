@@ -156,6 +156,7 @@ class AndroidNotificationDetails {
     this.colorized = false,
     this.number,
     this.audioAttributesUsage = AudioAttributesUsage.notification,
+    this.receiveDismissEvents = false,
   });
 
   /// The icon that should be used when displaying the notification.
@@ -426,4 +427,14 @@ class AndroidNotificationDetails {
   /// such as alarm or ringtone set in [`AudioAttributes.Builder`](https://developer.android.com/reference/android/media/AudioAttributes.Builder#setUsage(int)).
   /// https://developer.android.com/reference/android/media/AudioAttributes
   final AudioAttributesUsage audioAttributesUsage;
+
+  /// Specifies whether dismissing the notification, e.g. by swiping it away,
+  /// should trigger a notification response.
+  ///
+  /// When set to true, dismissing the notification will invoke the
+  /// `onDidReceiveBackgroundNotificationResponse` callback with a
+  /// [NotificationResponse] that has its `notificationResponseType` set to
+  /// [NotificationResponseType.notificationDismissed]. Only the notification's
+  /// id and payload are populated; `actionId` and `input` will be null.
+  final bool receiveDismissEvents;
 }

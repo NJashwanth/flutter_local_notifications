@@ -647,14 +647,19 @@ class AndroidFlutterLocalNotificationsPlugin
   Future<void> _handleMethod(MethodCall call) async {
     switch (call.method) {
       case 'didReceiveNotificationResponse':
+        final NotificationResponseType notificationResponseType =
+            NotificationResponseType
+                .values[call.arguments['notificationResponseType']];
+        final bool dismissed =
+            notificationResponseType ==
+            NotificationResponseType.notificationDismissed;
         _onDidReceiveNotificationResponse?.call(
           NotificationResponse(
             id: call.arguments['notificationId'],
-            actionId: call.arguments['actionId'],
-            input: call.arguments['input'],
+            actionId: dismissed ? null : call.arguments['actionId'],
+            input: dismissed ? null : call.arguments['input'],
             payload: call.arguments['payload'],
-            notificationResponseType: NotificationResponseType
-                .values[call.arguments['notificationResponseType']],
+            notificationResponseType: notificationResponseType,
           ),
         );
         break;

@@ -166,4 +166,13 @@ enum NotificationResponseType {
 
   /// Indicates that a user has selected a notification action.
   selectedNotificationAction,
+
+  /// Indicates that a user has dismissed a notification, e.g. by swiping it
+  /// away.
+  ///
+  /// Only supported on Android and only for notifications shown with
+  /// `AndroidNotificationDetails.receiveDismissEvents` set to true. For such
+  /// responses, only the notification's id and payload are populated;
+  /// `actionId` and `input` will be null.
+  notificationDismissed,
 }

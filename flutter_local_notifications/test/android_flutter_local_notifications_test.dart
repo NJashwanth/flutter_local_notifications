@@ -198,6 +198,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
               'actions': <Map<String, Object>>[
                 <String, Object>{
                   'id': 'action1',
@@ -241,6 +242,51 @@ void main() {
           },
         ),
       );
+    });
+
+    test('show serializes receiveDismissEvents', () async {
+      const AndroidInitializationSettings androidInitializationSettings =
+          AndroidInitializationSettings('app_icon');
+      const InitializationSettings initializationSettings =
+          InitializationSettings(android: androidInitializationSettings);
+      await flutterLocalNotificationsPlugin.initialize(
+        settings: initializationSettings,
+      );
+
+      await flutterLocalNotificationsPlugin.show(
+        id: 1,
+        title: 'notification title',
+        body: 'notification body',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'channelId',
+            'channelName',
+            channelDescription: 'channelDescription',
+          ),
+        ),
+      );
+      Map<Object?, Object?> platformSpecifics =
+          (log.last.arguments as Map<Object?, Object?>)['platformSpecifics']!
+              as Map<Object?, Object?>;
+      expect(platformSpecifics['receiveDismissEvents'], isFalse);
+
+      await flutterLocalNotificationsPlugin.show(
+        id: 1,
+        title: 'notification title',
+        body: 'notification body',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'channelId',
+            'channelName',
+            channelDescription: 'channelDescription',
+            receiveDismissEvents: true,
+          ),
+        ),
+      );
+      platformSpecifics =
+          (log.last.arguments as Map<Object?, Object?>)['platformSpecifics']!
+              as Map<Object?, Object?>;
+      expect(platformSpecifics['receiveDismissEvents'], isTrue);
     });
 
     test('show with default Android-specific details', () async {
@@ -332,6 +378,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -430,6 +477,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -530,6 +578,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -631,6 +680,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -731,6 +781,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -831,6 +882,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -930,6 +982,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -1029,6 +1082,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -1138,6 +1192,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -1255,6 +1310,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -1361,6 +1417,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -1479,6 +1536,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -1582,6 +1640,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -1693,6 +1752,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -1789,6 +1849,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -1888,6 +1949,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -2006,6 +2068,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -2143,6 +2206,7 @@ void main() {
               'colorized': false,
               'number': null,
               'audioAttributesUsage': 5,
+              'receiveDismissEvents': false,
             },
           },
         ),
@@ -2249,6 +2313,7 @@ void main() {
                     'colorized': false,
                     'number': null,
                     'audioAttributesUsage': 5,
+                    'receiveDismissEvents': false,
                   },
                 },
               ),
@@ -2400,6 +2465,7 @@ void main() {
                     'colorized': false,
                     'number': null,
                     'audioAttributesUsage': 5,
+                    'receiveDismissEvents': false,
                   },
                 },
               ),
@@ -2509,6 +2575,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -2617,6 +2684,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -2726,6 +2794,7 @@ void main() {
                 'colorized': false,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
           ),
@@ -3080,6 +3149,7 @@ void main() {
                 'colorized': true,
                 'number': null,
                 'audioAttributesUsage': 5,
+                'receiveDismissEvents': false,
               },
             },
             'startType': AndroidServiceStartType.startSticky.index,

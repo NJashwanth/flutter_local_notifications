@@ -298,6 +298,22 @@ public class FlutterLocalNotificationsPlugin
             .setSilent(BooleanUtils.getValue(notificationDetails.silent))
             .setOnlyAlertOnce(BooleanUtils.getValue(notificationDetails.onlyAlertOnce));
 
+    if (BooleanUtils.getValue(notificationDetails.receiveDismissEvents)) {
+      Intent dismissIntent = new Intent(context, ActionBroadcastReceiver.class);
+      dismissIntent.setAction(ActionBroadcastReceiver.ACTION_DISMISSED);
+      dismissIntent
+          .putExtra(NOTIFICATION_ID, notificationDetails.id)
+          .putExtra(NOTIFICATION_TAG, notificationDetails.tag)
+          .putExtra(PAYLOAD, notificationDetails.payload);
+      int dismissFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+      if (VERSION.SDK_INT >= VERSION_CODES.M) {
+        dismissFlags |= PendingIntent.FLAG_IMMUTABLE;
+      }
+      PendingIntent dismissPendingIntent =
+          PendingIntent.getBroadcast(context, notificationDetails.id, dismissIntent, dismissFlags);
+      builder.setDeleteIntent(dismissPendingIntent);
+    }
+
     if (notificationDetails.actions != null) {
       // Space out request codes by 16 so even with 16 actions they won't clash
       int requestCode = notificationDetails.id * 16;
@@ -658,6 +674,10 @@ public class FlutterLocalNotificationsPlugin
 
     if (SELECT_FOREGROUND_NOTIFICATION_ACTION.equals(intent.getAction())) {
       notificationResponseMap.put(NOTIFICATION_RESPONSE_TYPE, 1);
+    }
+
+    if (ActionBroadcastReceiver.ACTION_DISMISSED.equals(intent.getAction())) {
+      notificationResponseMap.put(NOTIFICATION_RESPONSE_TYPE, 2);
     }
 
     return notificationResponseMap;
